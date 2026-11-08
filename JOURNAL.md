@@ -1,0 +1,9 @@
+# Work journal
+
+## 2026-11-07: Installed Windows runtime and owned-fork review
+
+- Request: confirm installation, delegate a source review and locate the owner's repository. Verified owner/remotes and a clean shallow review clone of https://github.com/joelfuller2016/agent-desktop at main `5ba0f944ccc6ea11dff824b5d403a57d9efeae53`; upstream parent is vercel-labs/agent-desktop. Existing installed tool files were preserved.
+- Observed runtime: the user's npm command resolves under AppData/Roaming/npm. Actual `agent-desktop --version` reports 1.2.0; plain `agent-desktop status` returns JSON with ok=true, platform=windows and accessibility=granted. `status --json` is unsupported and returned INVALID_ARGS; use the documented plain command. No reinstall was needed.
+- Review: a bounded gpt-6-luna/max worker reviewed the pinned Windows, Chromium and native accessibility source guidance. Parent read the pinned npm manifest and Chromium guide independently. The fork manifest is 1.1.0, so this source review does not establish the installed 1.2.0 binary's complete behavior. Provenance improvement: https://github.com/joelfuller2016/agent-desktop/issues/3, after checking open/closed issues and PRs.
+- Boundary: no desktop target was driven in this checkpoint. A separate browser tool stopped because it could not verify the Windows browser URL; this tool was not used to bypass that stop. Existing browser sessions, model/effort/access settings and fork changes were preserved. No application source was changed and no Rust tests were run for this journal-only record.
+- Efficiency: reuse the installed runtime and emitted command contract, and record the runtime/source versions separately. Dollar/token cost telemetry is unavailable. Curated application analysis belongs in https://github.com/joelfuller2016/apply-studio; local worker reports are in the task's isolated knowledge-Thoughts worktree.
